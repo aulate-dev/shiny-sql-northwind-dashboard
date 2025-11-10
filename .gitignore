@@ -1,0 +1,40 @@
+# ======================================================
+# .gitignore para proyectos R / RStudio / Shiny
+# Autor: Ana Ulate
+# Proyecto: shiny-sql-northwind-dashboard
+# ======================================================
+
+# Archivos de sesión y entorno
+.RData
+.Rhistory
+.Ruserdata
+
+# Archivos temporales de RStudio
+.Rproj.user/
+.Rproj/
+.Rapp.history
+
+# Archivos de backup o logs
+*.RDataTmp
+*.bak
+*.tmp
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos generados automáticamente
+*.html
+*.pdf
+*.zip
+
+# Carpeta de caché o datos temporales (si existiera)
+cache/
+tmp/
+data/
+
+# Archivos personales o de entorno local
+.env
+*.sqlite
+*.db

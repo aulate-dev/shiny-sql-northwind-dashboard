@@ -1,0 +1,121 @@
+# 📊 Laboratorio #3 – ShinyApp conectada a SQL Server
+
+## 🧠 Descripción general
+Esta aplicación interactiva fue desarrollada en **R Shiny** para conectarse a una base de datos **SQL Server (Northwind)** y consumir datos desde la vista **Invoices**.  
+Su propósito es **visualizar información relevante sobre las facturas**, permitiendo al usuario filtrar, analizar y explorar los datos mediante **gráficas dinámicas, tablas interactivas y etiquetas descriptivas**.
+
+---
+
+## 🧩 Objetivo
+> Desarrollar una aplicación interactiva en R Shiny que se conecte a una base de datos de SQL Server y consuma datos desde la vista *Invoices*, con el fin de generar gráficas dinámicas, tablas interactivas y etiquetas descriptivas que permitan visualizar información relevante sobre las facturas.
+
+---
+
+## ⚙️ Estructura del proyecto
+| Archivo | Descripción |
+|----------|--------------|
+| **app.R** | Contiene todo el código fuente de la aplicación: interfaz de usuario (UI) y lógica del servidor (server). |
+| **conexion_simulada.R** | Archivo con variables de conexión simuladas (sin credenciales reales). |
+| **README.md** | Documento explicativo con estructura, dependencias e instrucciones de ejecución. |
+
+---
+
+## 📦 Dependencias utilizadas
+```r
+library(shiny)
+library(DBI)
+library(odbc)
+library(dplyr)
+library(DT)
+library(plotly)
+library(bslib)
+library(shinyjs)
+````
+
+---
+
+## 🧱 Componentes principales
+
+### 🔐 Simulación de conexión
+El archivo `conexion_simulada.R` contiene variables ficticias de conexión que simulan un entorno de SQL Server sin exponer credenciales reales.  
+En el laboratorio, estas variables se utilizan dentro de la función `obtener_datos()` definida en `app.R`.  
+Esto permite ejecutar la aplicación de forma segura y reproducible en cualquier equipo.
+
+
+### 🔗 Conexión a SQL Server
+
+* Implementada mediante los paquetes **DBI** y **odbc**.
+* Se establece conexión con la base **Northwind**.
+* Los datos se consultan desde la vista **Invoices**.
+* Incluye la función `obtener_datos()` para realizar la conexión y desconexión de forma segura.
+
+### 🖥️ Interfaz de Usuario (UI)
+
+* Diseño con **bslib** (tema *Flatly*).
+* Incluye **dos pestañas** principales:
+
+  1. **📈 Resumen general:** muestra indicadores clave y gráficas dinámicas.
+  2. **🧾 Detalle de facturas:** tabla interactiva con búsqueda, paginación y estilo accesible.
+* Controles de filtrado: **rango de fechas** y **país del cliente**.
+* Botón **Actualizar datos** para refrescar la información sin reiniciar la app.
+
+### 📊 Visualizaciones y Tablas
+
+* **Gráficas interactivas (Plotly):**
+
+  * Total de ventas por país.
+  * Evolución mensual de ingresos.
+* **Indicadores descriptivos:**
+
+  * Total de facturas.
+  * Cantidad de clientes.
+  * Valor total facturado.
+  * Promedio por factura.
+* **Tabla interactiva (DT):**
+
+  * Búsqueda, filtrado y paginación.
+  * Estilo visual mejorado para accesibilidad.
+
+---
+
+## 🎨 Aspectos de presentación
+
+* Paleta de colores institucional:
+
+  * Azul principal: `#007AC7`
+  * Violeta secundario: `#AD5AB8`
+* Estructura accesible y visualmente coherente.
+* Mensajes de estado informativos (`⏳ Cargando datos…`, `✅ Datos actualizados correctamente.`).
+* Diseño responsivo, con contraste adecuado y fuentes legibles.
+
+---
+
+## ▶️ Instrucciones de ejecución
+
+1. Guardar los archivos `app.R` y `conexion_simulada.R` en la misma carpeta.
+2. Abrir la carpeta del proyecto en **RStudio**.
+3. Ejecutar el siguiente comando en la consola:
+
+   ```r
+   shiny::runApp()
+   ```
+4. La aplicación se abrirá en el navegador predeterminado (por defecto: `http://127.0.0.1:xxxx`).
+
+---
+
+## 👩‍💻 Autores
+
+- **Ana Ulate**, **Irella León**, **Álvaro Chaverri**
+- Universidad Técnica Nacional – Sede Regional San Carlos
+- Curso: *Minería de Datos (ISW911)*
+- Profesor: *Freddy Rocha Boza*
+- Fecha: *viernes, 14 de noviembre de 2025*
+
+---
+
+## 🏁 Licencia y uso
+
+Este proyecto fue desarrollado con fines **académicos** para el curso *Minería de Datos (ISW911)*.
+No contiene credenciales reales ni datos sensibles; las conexiones se simulan mediante el archivo `conexion_simulada.R`.
+
+---
