@@ -15,18 +15,15 @@
 # VARIABLES DE CONEXIÓN SIMULADA
 # ------------------------------------------------------
 
-# Nombre del servidor (simulado o local)
-db_server <- "localhost\\SQLEXPRESS"
+# Nombre del servidor
+db_server <- "server" 
 
 # Nombre de la base de datos utilizada
 db_name <- "Northwind"
 
-# Credenciales ficticias (NO reales)
-# Estas variables se incluyen solo para mantener la estructura del código.
-# En un entorno real, estas credenciales se manejarían con seguridad
-# (por ejemplo, variables de entorno o archivos .env).
-db_user <- "usuario_demo"
-db_password <- "contraseña_demo"
+# Credenciales ficticias 
+db_user <- "user"
+db_password <- "pass"
 
 # ------------------------------------------------------
 # 💡 NOTAS
@@ -36,5 +33,5 @@ db_password <- "contraseña_demo"
 # pero las variables son necesarias para la función `obtener_datos()`
 # definida en app.R, que establece la conexión con SQL Server.
 #
-# En el entorno del laboratorio, no se requiere conexión real.
+# En el entorno del laboratorio, se requiere conexión real.
 # ------------------------------------------------------

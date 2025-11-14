@@ -38,3 +38,5 @@ data/
 .env
 *.sqlite
 *.db
+Laboratorio3.Rproj
+conexion_local.R

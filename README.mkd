@@ -1,26 +1,44 @@
-# 📊 Laboratorio #3 – ShinyApp conectada a SQL Server
+# 📊 Laboratorio #3 – ShinyApp conectada a SQL Server (Northwind)
 
 ## 🧠 Descripción general
-Esta aplicación interactiva fue desarrollada en **R Shiny** para conectarse a una base de datos **SQL Server (Northwind)** y consumir datos desde la vista **Invoices**.  
-Su propósito es **visualizar información relevante sobre las facturas**, permitiendo al usuario filtrar, analizar y explorar los datos mediante **gráficas dinámicas, tablas interactivas y etiquetas descriptivas**.
+
+Esta aplicación interactiva fue desarrollada en **R Shiny** siguiendo una **arquitectura MVC** para conectarse a una base de datos **SQL Server (Northwind)** y consumir datos desde la vista **Invoices**.
+Su objetivo es **visualizar información clave de las facturas**, permitiendo filtrar, analizar y explorar datos mediante:
+
+* **Gráficas dinámicas (Plotly)**
+* **Tablas interactivas (DT)**
+* **Indicadores descriptivos**
+* **Filtros interactivos**
 
 ---
 
-## 🧩 Objetivo
-> Desarrollar una aplicación interactiva en R Shiny que se conecte a una base de datos de SQL Server y consuma datos desde la vista *Invoices*, con el fin de generar gráficas dinámicas, tablas interactivas y etiquetas descriptivas que permitan visualizar información relevante sobre las facturas.
+## 🎯 Objetivo del laboratorio
+
+Desarrollar una aplicación interactiva en **R Shiny** que se conecte a una base de datos SQL Server, lea la vista *Invoices*, y genere:
+
+* Gráficas dinámicas
+* Tablas interactivas
+* Indicadores cuantitativos
+
+para visualizar información relevante sobre las facturas del modelo Northwind.
 
 ---
 
-## ⚙️ Estructura del proyecto
-| Archivo | Descripción |
-|----------|--------------|
-| **app.R** | Contiene todo el código fuente de la aplicación: interfaz de usuario (UI) y lógica del servidor (server). |
-| **conexion_simulada.R** | Archivo con variables de conexión simuladas (sin credenciales reales). |
-| **README.md** | Documento explicativo con estructura, dependencias e instrucciones de ejecución. |
+## ⚙️ Estructura del proyecto (Arquitectura MVC)
+
+| Carpeta / Archivo       | Función                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| **app.R**               | Archivo principal que inicializa la aplicación (carga UI y server).                                    |
+| **global.R**            | Contiene librerías, configuración y la función `obtener_datos()` que realiza la consulta a SQL Server. |
+| **/ui/ui.R**            | Implementa toda la interfaz gráfica (vista).                                                           |
+| **/server/server.R**    | Contiene la lógica del servidor (controlador): filtros, cálculos, renderización de tabla y gráficos.   |
+| **conexion_simulada.R** | Archivo auxiliar con valores ficticios de conexión para fines académicos.                              |
+| **README.md**           | Documento explicativo del proyecto.                                                                    |
 
 ---
 
 ## 📦 Dependencias utilizadas
+
 ```r
 library(shiny)
 library(DBI)
@@ -30,92 +48,156 @@ library(DT)
 library(plotly)
 library(bslib)
 library(shinyjs)
-````
+```
 
 ---
 
 ## 🧱 Componentes principales
 
-### 🔐 Simulación de conexión
-El archivo `conexion_simulada.R` contiene variables ficticias de conexión que simulan un entorno de SQL Server sin exponer credenciales reales.  
-En el laboratorio, estas variables se utilizan dentro de la función `obtener_datos()` definida en `app.R`.  
-Esto permite ejecutar la aplicación de forma segura y reproducible en cualquier equipo.
+### 🔐 Conexión a SQL Server (global.R)
 
+La conexión se realiza mediante:
 
-### 🔗 Conexión a SQL Server
+* **odbc()** para comunicarse con SQL Server
+* **DBI** para ejecutar la consulta
+* Vista utilizada: **Invoices**
 
-* Implementada mediante los paquetes **DBI** y **odbc**.
-* Se establece conexión con la base **Northwind**.
-* Los datos se consultan desde la vista **Invoices**.
-* Incluye la función `obtener_datos()` para realizar la conexión y desconexión de forma segura.
+La función `obtener_datos()`:
+
+* Establece conexión con SQL Server
+* Ejecuta un `SELECT` sobre columnas relevantes
+* Desconecta de forma segura
+
+Ejemplo de consulta utilizada:
+
+```sql
+SELECT 
+  OrderID,
+  CustomerName,
+  OrderDate,
+  ShippedDate,
+  ShipCountry,
+  ProductName,
+  Quantity,
+  UnitPrice,
+  Discount,
+  ExtendedPrice
+FROM Invoices
+```
 
 ### 🖥️ Interfaz de Usuario (UI)
 
-* Diseño con **bslib** (tema *Flatly*).
-* Incluye **dos pestañas** principales:
+Desarrollada en `/ui/ui.R` con:
 
-  1. **📈 Resumen general:** muestra indicadores clave y gráficas dinámicas.
-  2. **🧾 Detalle de facturas:** tabla interactiva con búsqueda, paginación y estilo accesible.
-* Controles de filtrado: **rango de fechas** y **país del cliente**.
-* Botón **Actualizar datos** para refrescar la información sin reiniciar la app.
+* Tema visual **Flatly** de *bslib*
+* Filtros:
 
-### 📊 Visualizaciones y Tablas
+  * Rango de fechas
+  * País del cliente
+* Dos pestañas:
 
-* **Gráficas interactivas (Plotly):**
+  1. **📈 Resumen general**
 
-  * Total de ventas por país.
-  * Evolución mensual de ingresos.
-* **Indicadores descriptivos:**
+     * Indicadores descriptivos
+     * Ventas por país
+     * Evolución mensual de ingresos
+  2. **🧾 Detalle de facturas**
 
-  * Total de facturas.
-  * Cantidad de clientes.
-  * Valor total facturado.
-  * Promedio por factura.
-* **Tabla interactiva (DT):**
+     * Tabla DT con paginación, filtros y estilo accesible
 
-  * Búsqueda, filtrado y paginación.
-  * Estilo visual mejorado para accesibilidad.
+Incluye estilos personalizados y mensajes de estado como:
+
+* `⏳ Cargando datos…`
+* `✅ Datos actualizados correctamente.`
+
+### 🧠 Lógica del Servidor (server)
+
+Ubicada en `/server/server.R`, incluye:
+
+* Eventos reactivos para recargar datos
+* Filtrado por fecha y país
+* Cálculo de métricas:
+
+  * Total de facturas
+  * Clientes únicos
+  * Valor total
+  * Promedio por factura
+* Formateo de columnas:
+
+  * Fecha → `"día mes año"` (ej. *04 Jul 2022*)
+  * Descuento y Total → redondeados a 2 decimales
+* Visualizaciones interactivas con Plotly
+* Tabla DT estilizada y accesible
 
 ---
 
-## 🎨 Aspectos de presentación
+## 🎨 Aspectos de diseño y accesibilidad
 
-* Paleta de colores institucional:
+* Paleta institucional:
 
   * Azul principal: `#007AC7`
   * Violeta secundario: `#AD5AB8`
-* Estructura accesible y visualmente coherente.
-* Mensajes de estado informativos (`⏳ Cargando datos…`, `✅ Datos actualizados correctamente.`).
-* Diseño responsivo, con contraste adecuado y fuentes legibles.
+* Tabla accesible:
+
+  * Hover destacado
+  * Búsqueda visible
+  * Bordes suaves
+* Gráficas responsivas
+* Textos descriptivos y centrados
+* Botón de actualización accesible
 
 ---
 
 ## ▶️ Instrucciones de ejecución
 
-1. Guardar los archivos `app.R` y `conexion_simulada.R` en la misma carpeta.
-2. Abrir la carpeta del proyecto en **RStudio**.
-3. Ejecutar el siguiente comando en la consola:
+### **1. Colocar la estructura del proyecto así:**
 
-   ```r
-   shiny::runApp()
-   ```
-4. La aplicación se abrirá en el navegador predeterminado (por defecto: `http://127.0.0.1:xxxx`).
+```
+/ProyectoShiny/
+│── app.R
+│── global.R
+│── conexion_simulada.R
+│── /ui/ui.R
+└── /server/server.R
+```
+
+### **2. Abrir el proyecto en RStudio**
+
+* File → Open Project
+* Seleccionar la carpeta del proyecto
+
+### **3. Ejecutar la aplicación**
+
+En la consola de R:
+
+```r
+shiny::runApp()
+```
+
+La aplicación se abrirá automáticamente en:
+
+```
+http://127.0.0.1:xxxx
+```
 
 ---
 
 ## 👩‍💻 Autores
 
-- **Ana Ulate**, **Irella León**, **Álvaro Chaverri**
-- Universidad Técnica Nacional – Sede Regional San Carlos
-- Curso: *Minería de Datos (ISW911)*
-- Profesor: *Freddy Rocha Boza*
-- Fecha: *viernes, 14 de noviembre de 2025*
+* **Ana Ulate**
+* **Irella León**
+* **Álvaro Chaverri**
+
+Universidad Técnica Nacional – Sede Regional San Carlos
+Curso: *Minería de Datos (ISW911)*
+Profesor: **Freddy Rocha Boza**
+Fecha de entrega: *14 de noviembre de 2025*
 
 ---
 
 ## 🏁 Licencia y uso
 
-Este proyecto fue desarrollado con fines **académicos** para el curso *Minería de Datos (ISW911)*.
-No contiene credenciales reales ni datos sensibles; las conexiones se simulan mediante el archivo `conexion_simulada.R`.
+Proyecto realizado con fines **académicos**.
+No contiene credenciales reales; la conexión es simulada mediante `conexion_simulada.R`.
+El código puede ser reutilizado para fines educativos o demostrativos.
 
----
